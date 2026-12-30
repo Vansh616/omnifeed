@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+/* ==============================
+   OMNIFEED - GLOBAL THEME
+================================ */
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  color: #f5f3ff;
+  background: #09090f;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --bg-primary: #09090f;
+  --bg-secondary: #11111b;
+  --bg-card: #151522;
+
+  --text-primary: #f5f3ff;
+  --text-secondary: #9695a8;
+
+  --accent: #8b5cf6;
+  --accent-light: #a78bfa;
+
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+/* Reset */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Main React container */
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Form elements */
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Selection color */
+
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+  color: #ffffff;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #38334b;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6;
+}
+
+/* =================================
+   OMNIFEED APP LAYOUT
+================================= */
+
+body {
+  overflow-x: hidden;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.sidebar-spacer {
+  display: none;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  margin: 0 !important;
+}
+
+/* Desktop layout */
+@media (min-width: 1024px) {
+  .app-layout {
+    display: flex;
+  }
+
+  .sidebar-spacer {
+    display: block;
+    flex: 0 0 250px;
+    width: 250px;
+  }
+
+  .app-main {
+    flex: 1;
+    min-width: 0;
+    margin: 0 !important;
+  }
+}
+
+/* Sidebar and dashboard alignment */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.sidebar-spacer {
+  display: none;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  margin: 0 !important;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+@media (min-width: 1024px) {
+  .sidebar-spacer {
+    display: block;
+    flex: 0 0 260px;
+    width: 260px;
+  }
+
+  .app-main {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* =====================================
+   OMNIFEED - PREMIUM SIDEBAR POLISH
+===================================== */
+
+@media (min-width: 1024px) {
+  .app-layout > aside {
+    width: 260px;
+    background: #0d0c16;
+    border-right: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 8px 0 35px rgba(0, 0, 0, 0.12);
+  }
+}
+
+/* Sidebar logo header */
+.app-layout > aside > div:first-child {
+  min-height: 84px;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Navigation spacing */
+.app-layout > aside nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Navigation buttons */
+.app-layout > aside nav button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.app-layout > aside nav button:hover {
+  background: rgba(139, 92, 246, 0.09);
+  border-color: rgba(167, 139, 250, 0.13);
+  transform: translateX(3px);
+}
+
+/* Sidebar personalization card */
+.app-layout > aside .mt-auto > div:first-child {
+  border-color: rgba(167, 139, 250, 0.19);
+  background: linear-gradient(
+    145deg,
+    rgba(139, 92, 246, 0.13),
+    rgba(30, 20, 50, 0.35)
+  );
+  border-radius: 18px;
+}
+
+/* Sidebar typography */
+.app-layout > aside p {
+  letter-spacing: 0.1px;
+}
+
+/* Smooth sidebar interactions */
+.app-layout > aside button {
+  transition: all 0.2s ease;
+}
+
+/* =================================
+   PLATFORM PREVIEW DESIGN
+================================= */
+
+.platform-preview {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: filter 0.3s ease;
+}
+
+.group:hover .platform-preview {
+  filter: brightness(1.12);
+}
+
+/* YouTube */
+.platform-youtube {
+  box-shadow: inset 0 -3px 0 rgba(248, 68, 68, 0.65);
+}
+
+/* GitHub */
+.platform-github {
+  box-shadow: inset 0 -3px 0 rgba(180, 180, 190, 0.45);
+}
+
+/* Reddit */
+.platform-reddit {
+  box-shadow: inset 0 -3px 0 rgba(255, 110, 45, 0.7);
+}
+
+/* X */
+.platform-x {
+  box-shadow: inset 0 -3px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* =================================
+   OMNIFEED - DASHBOARD POLISH
+================================= */
+
+/* Search inputs */
+.app-main input {
+  transition: all 0.25s ease;
+}
+
+.app-main input:focus {
+  outline: none;
+  border-color: rgba(167, 139, 250, 0.65);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.09);
+}
+
+/* Search containers */
+.app-main input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Platform filter buttons */
+.app-main button {
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Section headings */
+.app-main h2,
+.app-main h3 {
+  letter-spacing: -0.4px;
+}
+
+/* Feed labels */
+.app-main .text-white\/40 {
+  letter-spacing: 0.5px;
+}
+
+/* Content cards */
+.app-main article {
+  border-radius: 22px;
+}
+
+/* Smooth page rendering */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+  color: white;
+}
